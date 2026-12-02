@@ -1,5 +1,6 @@
-[***Day 1***]()
-- [***Solutions***]()
+***Day 1***
+- ***Part 1 Solution*** https://www.icloud.com/shortcuts/9c0374c0eba948dd85141f830401a08d
+- ***Part 2 Solution*** https://www.icloud.com/shortcuts/f4bfc1554c6547c0a27be4e6e3e189e6
 
 [***Day 2***]()
 - [***Solutions***]()
