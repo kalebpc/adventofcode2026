@@ -1,6 +1,6 @@
 ***Day 1***
-- ***Part 1 Solution*** https://www.icloud.com/shortcuts/9c0374c0eba948dd85141f830401a08d
-- ***Part 2 Solution*** https://www.icloud.com/shortcuts/f4bfc1554c6547c0a27be4e6e3e189e6
+- ***Part 1 Solution*** https://www.icloud.com/shortcuts/2fe6f196372840d6b99279e4011eaa12
+- ***Part 2 Solution*** https://www.icloud.com/shortcuts/d5fef43c228e4a1d8b00ada9e8cb8f3f
 
 [***Day 2***]()
 - [***Solutions***]()
