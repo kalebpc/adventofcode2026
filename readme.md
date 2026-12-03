@@ -3,7 +3,8 @@
 - ***Part 2 Solution*** https://www.icloud.com/shortcuts/d5fef43c228e4a1d8b00ada9e8cb8f3f
 
 [***Day 2***]()
-- [***Solutions***]()
+- [***Part 1 Solution***](https://github.com/kalebpc/adventofcode2026/blob/main/Day2/pt1.sh)
+- [***Part 2 Solution***](https://github.com/kalebpc/adventofcode2026/blob/main/Day2/pt2.sh)
 
 [***Day 3***]()
 - [***Solutions***]()
