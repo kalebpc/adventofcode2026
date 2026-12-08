@@ -1,0 +1,65 @@
+#! /usr/bin/env bash
+
+readarray -t lines
+
+height="${#lines[@]}"
+width="${#lines[0]}"
+squares=0
+draw_limit=15
+draw=false
+
+draw() {
+	local dy dx r=$1 c=$2 dcount=$3
+	# draw input
+	printf "\e[2J" # clear display
+	printf "\e[H" # move cursor to (1,1)
+	for (( dy=0; dy < height; dy++ )); do
+		for (( dx=0; dx < width; dx++ )); do
+			printf "%s" "${lines[dy]:dx:1}"
+		done
+		echo
+	done
+	
+	# draw current square
+	local nr=$(( r + 1 )) nc=$(( c + 1 ))
+	printf "\e[1;41;1m" # red
+	printf "\e[%d;%dH" "$nr" "$nc"; printf "${lines[r]:c:1}" # top left
+	printf "\e[%d;%dH" "$nr" "$(( nc + dcount ))"; printf "${lines[r]:(( c + dcount )):1}" # top right
+	printf "\e[%d;%dH" "$(( nr + dcount ))" "$nc"; printf "${lines[(( r + dcount ))]:c:1}" # bottom left
+	printf "\e[%d;%dH" "$(( nr + dcount ))" "$(( nc + dcount ))"; printf "${lines[(( r + dcount ))]:(( c + dcount )):1}" # bottom right
+	printf "\e[0m"; printf "\e[H"; printf "\e[%dE" "$height" # reset cursor position
+}
+
+check_square() {
+	local treecount=0
+	
+	[ "$draw" == "true" ] && { cache=$(draw $1 $2 $3); printf "$cache"; }
+	
+	[ "${lines[$1]:(( $2 + $3 )):1}" == "#" ] && (( treecount++ )) # top right
+	[ "${lines[(( $1 + $3 ))]:$2:1}" == "#" ] && (( treecount++ )) # bottom left
+	[ "${lines[(( $1 + $3 ))]:(( $2 + $3 )):1}" == "#" ] && (( treecount++ )) # bottom right
+	[ $treecount -gt 2 ] && (( squares++ ))
+}
+
+check_for_squares() {
+	local sy=$1 sx=$2 i
+	for (( i=1; i < $(( width )); i++ )); do
+		if [ $sy -lt $(( height - i )) ] && [ $sx -lt $(( width - i )) ]; then
+			check_square $sy $sx $i
+			[ "$draw" == "true" ] && [ $height -lt 10 ] && [ $width -lt 10 ] && sleep .1
+		fi
+	done
+}
+
+main() {
+	[ $height -lt $draw_limit ] && [ $width -lt $draw_limit ] && draw=true
+	for (( y=0; y < height-1; y++ )); do
+		for (( x=0; x < width-1; x++ )); do
+			[ "${lines[y]:x:1}" == "#" ] && check_for_squares $y $x
+		done
+	done
+}
+
+main
+
+printf "squares [%d]\n" "$squares"
