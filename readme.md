@@ -7,7 +7,7 @@
 - [***Part 2 Solution***](https://github.com/kalebpc/adventofcode2026/blob/main/Day2/pt2.sh)
 
 [***Day 3***]()
-- [***Solutions***]()
+- [***Part 1 Solution***](https://github.com/kalebpc/adventofcode2026/blob/main/Day3/pt1)
 
 [***Day 4***]()
 - [***Solutions***]()
