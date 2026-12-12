@@ -31,7 +31,7 @@
 - [***Solutions***]()
 
 [***Day 11***]()
-- [***Solutions***]()
+- [***Part 1 Example Solution***](https://www.icloud.com/shortcuts/27ea7b64749e42da825e0d6493745251)
 
 [***Day 12***]()
 - [***Solutions***]()
